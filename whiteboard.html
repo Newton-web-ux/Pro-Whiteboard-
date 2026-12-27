@@ -1732,7 +1732,7 @@ canvas {
 
 <!-- ================= APP HEADER ================= -->
 <div id="appHeader">
-  <div id="wordmark">
+  <div id="wordmark" role="link" title="Home" style="cursor:pointer" onclick="location.href='index.html'">
     <div class="logo-icon"><i class="fa fa-pen-nib"></i></div>
     <div>
       <span>ProBoard</span><br>
@@ -3927,7 +3927,7 @@ async function loadStorage(){
 </script>
 <script>
 if (location.pathname.endsWith(".html")) {
-  const cleanURL = location.pathname.replace(".html", "");
+  const cleanURL = location.pathname.replace(".html", "") + location.search + location.hash;
   window.history.replaceState({}, "", cleanURL);
 }
 </script>
