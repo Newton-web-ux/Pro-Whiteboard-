@@ -3,399 +3,442 @@
 <head>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3565222674085436"
      crossorigin="anonymous"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/patternLock/0.5.0/patternLock.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/patternLock/0.5.0/patternLock.min.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Pro Whiteboard | Pro Workspace</title>
+<title>Pro Whiteboard – Online Whiteboard for Teaching and Collaboration</title>
+<meta name="description" content="Draw, teach, record and collaborate on an online whiteboard with templates, shapes, graph plotting and PNG, PDF and PPTX export.">
+<meta name="theme-color" content="#1e3c72">
+<meta property="og:title" content="Pro Whiteboard">
+<meta property="og:description" content="An online whiteboard for teachers, students and teams.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-192.png">
 
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1e3c72">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3565222674085436" crossorigin="anonymous"></script>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+:root{
+  --paper:#f8fafc; --surface:#ffffff; --ink:#0f1b33; --muted:#55637d;
+  --line:#dbe3f0; --blue:#1d4ed8; --blue-deep:#1e3c72;
+  --red:#e5484d; --green:#0f9f6e;
+  --shadow:0 18px 50px rgba(30,60,114,.14);
 }
-
+body.dark{
+  --paper:#0d1320; --surface:#151d2e; --ink:#e8eefb; --muted:#97a6c3;
+  --line:#27324a; --blue:#5b8cff; --blue-deep:#16264a;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-background:linear-gradient(-45deg,#1e3c72,#2a5298,#0f2027,#203a43);
-background-size:400% 400%;
-animation:gradientMove 12s ease infinite;
-overflow:hidden;
+  font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;
+  background:var(--paper);
 }
+h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-@keyframes gradientMove{
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;font-size:15px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--blue)}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;border:1.5px solid transparent;font:700 15px 'Inter',sans-serif;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--blue)}
+.btn-lg{padding:15px 26px;font-size:16px}
+.icon-btn{width:40px;height:40px;padding:0}
+
+/* Hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line);text-align:center;padding:104px 0 0}
+.welcome{display:none;margin-bottom:14px;font-weight:600;color:var(--green)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+h1{font-size:clamp(36px,5.2vw,60px);font-weight:700;letter-spacing:-.035em;max-width:17ch;margin-inline:auto}
+.lead{font-size:18px;color:var(--muted);margin:24px auto 34px;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line)}
+.stats div{padding:28px 12px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats strong{display:block;font-size:28px;font-weight:700}
+.stats span{font-size:14px;color:var(--muted)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;border-top:2px solid var(--blue);padding-top:20px}
+.steps li::before{content:"Step " counter(step);font-size:13px;font-weight:600;color:var(--blue)}
+.steps h3{font-size:19px;margin:8px 0}
+.steps p{font-size:15px;color:var(--muted)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+
+/* Sections */
+section{padding:72px 0;scroll-margin-top:68px}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:700;margin-bottom:12px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:38px}
+
+/* Two destinations */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.door{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:12px;border:1px solid var(--line);background:var(--surface);transition:transform .2s,box-shadow .2s,border-color .2s}
+.door:hover{box-shadow:var(--shadow);border-color:var(--blue)}
+.door h3{font-size:26px}
+.door p{color:var(--muted)}
+.door .go{margin-top:auto;font-weight:700;color:var(--blue)}
+.door > i{font-size:30px;color:var(--blue)}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--surface)}
+.feature{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feature i{font-size:22px;color:var(--blue);margin-bottom:14px}
+.feature h3{font-size:20px;margin-bottom:8px}
+.feature p{font-size:15px;color:var(--muted)}
+
+/* Templates */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chips span{padding:9px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:500}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:820px}
+.plan{padding:32px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--blue);box-shadow:var(--shadow)}
+.price{font:700 40px 'Inter',sans-serif;margin:10px 0}
+.price small{font:500 15px 'Inter',sans-serif;color:var(--muted)}
+.plan ul{list-style:none;margin:12px 0 26px}
+.plan li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plan li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.plan .btn{margin-top:auto}
+
+/* FAQ */
+details{max-width:820px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:10px;color:var(--muted)}
+
+/* Closing + footer */
+.closing{background:var(--blue-deep);color:#fff;border-radius:14px;padding:56px 32px;text-align:center;margin-bottom:72px}
+.closing p{opacity:.85;margin-bottom:26px}
+.closing .cta{justify-content:center}
+.closing .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.closing .btn-primary{background:#fff;color:#1e3c72}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:34px 0;font-size:14px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.foot a:hover{color:var(--blue)}
+
+#installBtn,#netStatus{display:none}
+#netStatus{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:14px;z-index:60;white-space:nowrap}
+
+@media (max-width:900px){
+  .hero{padding-top:64px}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;margin-top:52px}
+  .stats div:nth-child(3){border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .links{display:none}
+  .actions{margin-left:auto}
+  .features{grid-template-columns:1fr 1fr}
 }
-
-.loader-card{
-width:380px;
-padding:40px;
-border-radius:20px;
-background:rgba(255,255,255,0.08);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,0.15);
-text-align:center;
-color:white;
-box-shadow:0 20px 40px rgba(0,0,0,0.3);
-animation:fadeIn 1s ease;
+@media (max-width:620px){
+  .doors,.plans,.features{grid-template-columns:1fr}
+  .brand span,.actions .hide-sm{display:none}
+  section{padding:52px 0}
 }
-
-.logo{
-font-size:60px;
-margin-bottom:20px;
-animation:pulse 2.5s infinite ease-in-out;
-}
-
-@keyframes pulse{
-0%{transform:scale(1);}
-50%{transform:scale(1.15);}
-100%{transform:scale(1);}
-}
-
-.title{
-font-size:28px;
-font-weight:600;
-margin-bottom:6px;
-letter-spacing:1px;
-}
-
-.subtitle{
-font-size:14px;
-opacity:0.8;
-margin-bottom:35px;
-}
-
-.status{
-font-size:13px;
-margin-bottom:15px;
-opacity:0.9;
-letter-spacing:0.5px;
-}
-
-.progress-container{
-width:100%;
-height:6px;
-background:rgba(255,255,255,0.2);
-border-radius:10px;
-overflow:hidden;
-}
-
-.progress{
-height:100%;
-width:0%;
-background:white;
-border-radius:10px;
-box-shadow:0 0 10px white;
-transition:width 0.3s ease;
-}
-
-.percent{
-margin-top:12px;
-font-size:12px;
-opacity:0.85;
-}
-
-@keyframes fadeIn{
-from{opacity:0;transform:translateY(20px);}
-to{opacity:1;transform:translateY(0);}
-}
-
-.fade-out{
-animation:fadeOut 1s forwards;
-}
-
-@keyframes fadeOut{
-to{opacity:0;transform:scale(1.05);}
-}
-
-.footer{
-margin-top:30px;
-font-size:11px;
-opacity:0.6;
-}
-
-/* Install Button */
-#installContainer{
-margin-top:20px;
-display:none;
-}
-
-#installBtn{
-padding:8px 18px;
-border:none;
-border-radius:8px;
-background:white;
-color:#1e3c72;
-font-weight:600;
-cursor:pointer;
-transition:0.2s;
-}
-
-#installBtn:hover{
-transform:scale(1.05);
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
 }
 </style>
 </head>
 <body>
 
-<div class="loader-card" id="loader">
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><i class="fa-solid fa-pen-nib"></i><span>Pro Whiteboard</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#templates">Templates</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <button class="btn btn-ghost icon-btn" id="themeBtn" type="button" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="btn btn-ghost icon-btn" id="installBtn" type="button" aria-label="Install app" title="Install app"><i class="fa-solid fa-download"></i></button>
+      <a class="btn btn-ghost hide-sm" href="loading.html?to=dashboard">Dashboard</a>
+      <a class="btn btn-primary" href="loading.html?to=whiteboard">Open Whiteboard</a>
+    </div>
+  </div>
+</header>
 
-<div class="logo">
-<i class="fa-solid fa-chalkboard"></i>
-</div>
+<main id="top">
 
-<div class="title">Pro Whiteboard</div>
-<div class="subtitle">Pro</div>
+  <div class="hero">
+    <div class="wrap">
+      <p class="welcome" id="welcome"></p>
+      <p class="eyebrow">For educators, students and teams</p>
+      <h1>A professional whiteboard for teaching and collaboration</h1>
+      <p class="lead">Plan lessons, explain ideas, record sessions and share your work from one workspace in your browser.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="loading.html?to=dashboard">Go to Dashboard</a>
+        <a class="btn btn-ghost btn-lg" href="loading.html?to=whiteboard">Open Whiteboard</a>
+      </div>
+      <p class="note">Free plan available. No installation required.</p>
+      <div class="stats">
+        <div><strong>23</strong><span>Ready-made templates</span></div>
+        <div><strong>12</strong><span>2D and 3D shapes</span></div>
+        <div><strong>3</strong><span>Export formats</span></div>
+        <div><strong>₹0</strong><span>To get started</span></div>
+      </div>
+    </div>
+  </div>
 
-<div class="status" id="status">Initializing System...</div>
+  <section>
+    <div class="wrap">
+      <h2>Where do you want to go?</h2>
+      <p class="sub">Manage your work in the Dashboard, or open a board directly.</p>
+      <div class="doors">
+        <a class="door" href="loading.html?to=whiteboard">
+          <i class="fa-solid fa-pen-ruler"></i>
+          <h3>Whiteboard</h3>
+          <p>Open a board for a class, a meeting or a planning session.</p>
+          <span class="go">Open Whiteboard →</span>
+        </a>
+        <a class="door" href="loading.html?to=dashboard">
+          <i class="fa-solid fa-folder-tree"></i>
+          <h3>Dashboard</h3>
+          <p>Sign in with Google to manage projects, folders, boards and templates.</p>
+          <span class="go">Open Dashboard →</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-<div class="progress-container">
-<div class="progress" id="progress"></div>
-</div>
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything a lesson needs</h2>
+      <p class="sub">From the first line on the canvas to the file you share afterwards.</p>
+      <div class="features">
+        <div class="feature"><i class="fa-solid fa-highlighter"></i><h3>Drawing tools</h3><p>Pen, highlighter, eraser, selection, undo and redo, multiple pages and zoom.</p></div>
+        <div class="feature"><i class="fa-solid fa-cube"></i><h3>2D and 3D shapes</h3><p>Rectangles, arrows and rhombuses, plus cubes, cylinders, spheres, cones and pyramids.</p></div>
+        <div class="feature"><i class="fa-solid fa-chart-line"></i><h3>Graph plotter</h3><p>Type a function such as x^2 or sin(x), plot it and place the graph on your board.</p></div>
+        <div class="feature"><i class="fa-solid fa-video"></i><h3>Lesson recording</h3><p>Record your board with audio, pause and resume, and download the video.</p></div>
+        <div class="feature"><i class="fa-solid fa-users"></i><h3>Live Room</h3><p>Create a room, share the invite link and admit people into your session.</p></div>
+        <div class="feature"><i class="fa-solid fa-file-export"></i><h3>Present and export</h3><p>Run a slideshow, then export to PNG, PDF or PPTX, or save to the cloud.</p></div>
+      </div>
+    </div>
+  </section>
 
-<div class="percent" id="percent">0%</div>
+  <section class="band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">From sign-in to a shared lesson in three steps.</p>
+      <ol class="steps">
+        <li><h3>Organise</h3><p>Sign in with Google and create projects, folders and boards in the Dashboard.</p></li>
+        <li><h3>Teach</h3><p>Write, draw and insert images or graphs, with recording and Live Room when you need them.</p></li>
+        <li><h3>Share</h3><p>Export to PNG, PDF or PPTX, download the recording or save the board to the cloud.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<div id="installContainer">
-<button id="installBtn">Install App</button>
-</div>
+  <section id="templates">
+    <div class="wrap">
+      <h2>23 templates to start from</h2>
+      <p class="sub">Pick a layout in the Dashboard and draw on top of it.</p>
+      <div class="chips">
+        <span>Lesson Plan</span><span>Cornell Notes</span><span>Quiz / Test</span><span>Mind Map</span><span>Timeline</span>
+        <span>Kanban Board</span><span>Weekly Planner</span><span>Gantt Chart</span><span>SWOT Analysis</span><span>Fishbone Diagram</span>
+        <span>Mobile Wireframe</span><span>User Flow</span><span>Meeting Agenda</span><span>Retrospective</span>
+      </div>
+      <a class="btn btn-primary" href="loading.html?to=dashboard">Browse templates</a>
+    </div>
+  </section>
 
-<div class="footer">
-Secure • Fast • Intelligent
-</div>
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="sub">Start free. Upgrade when you need more room.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">₹0</div>
+          <ul>
+            <li>1 project, 3 folders, 5 boards</li>
+            <li>10 images per board</li>
+            <li>5 exports per board</li>
+            <li>5 recordings per board</li>
+          </ul>
+          <a class="btn btn-ghost" href="loading.html?to=dashboard">Start free</a>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <div class="price">₹199 <small>per month, or ₹999 per year</small></div>
+          <ul>
+            <li>Unlimited projects, folders and boards</li>
+            <li>Unlimited images</li>
+            <li>Unlimited PNG, PDF and PPTX export</li>
+            <li>Unlimited recordings</li>
+          </ul>
+          <a class="btn btn-primary" href="loading.html?to=dashboard">Upgrade in Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-</div>
-<div id="securityPanel" style="
-position:fixed;
-right:0;
-bottom:0;
-width:400px;
-height:300px;
-background:#111;
-display:none;
-align-items:center;
-justify-content:center;
-z-index:999999;
-">
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <p class="sub">Short answers before you start.</p>
+      <details><summary>Do I need to install anything?</summary><p>No. Pro Whiteboard runs in the browser. On supported browsers you can also install it as an app.</p></details>
+      <details><summary>How is Pro activated?</summary><p>You pay by UPI and submit the transaction ID (UTR) in the Dashboard. Access starts after the payment is verified manually, so it may not be instant.</p></details>
+      <details><summary>Does the subscription renew automatically?</summary><p>No. There is no recurring billing. You pay again when you want to continue.</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a href="mailto:prowhiteboard1@gmail.com"><strong>prowhiteboard1@gmail.com</strong></a>.</p></details>
+    </div>
+  </section>
 
-<div>
-<h3 style="color:white;text-align:center;">Developer Access</h3>
+  <div class="wrap">
+    <div class="closing">
+      <h2>Get started with Pro Whiteboard</h2>
+      <p>Set up your workspace, or open a board right away.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="loading.html?to=whiteboard">Open Whiteboard</a>
+        <a class="btn btn-ghost btn-lg" href="loading.html?to=dashboard">Go to Dashboard</a>
+      </div>
+    </div>
+  </div>
 
-<div id="patternLock"></div>
+</main>
 
-</div>
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Pro Whiteboard</span>
+    <nav aria-label="Footer">
+      <a href="loading.html?to=dashboard">Terms and Privacy (in Dashboard)</a>
+      <a href="https://instagram.com/prowhiteboard2026" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com/@ProWhiteboard" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://t.me/ProWhiteboard" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
 
-</div>
+<div id="netStatus" role="status"></div>
 
 <script>
+(function(){
+  const $ = id => document.getElementById(id);
 
-/* ================= LOADER SYSTEM ================= */
+  /* Storage can throw in private or restricted modes */
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
 
-const steps = [
-"Initializing System...",
-"Securing Authentication...",
-"Loading User Workspace...",
-"Connecting Dashboard...",
-"Finalizing Launch..."
-];
+  $("year").textContent = new Date().getFullYear();
 
-let progress = 0;
-let stepIndex = 0;
-
-const progressBar = document.getElementById("progress");
-const percentText = document.getElementById("percent");
-const statusText = document.getElementById("status");
-const loader = document.getElementById("loader");
-
-function updateLoader(){
-
-progress += Math.floor(Math.random()*7) + 4;
-
-if(progress >= 100){
-progress = 100;
-progressBar.style.width = "100%";
-percentText.textContent = "100%";
-statusText.textContent = "Launching Dashboard...";
-
-setTimeout(()=>{
-loader.classList.add("fade-out");
-setTimeout(()=>{
-window.location.href = "dashboard.html";
-},1000);
-},700);
-
-return;
-}
-
-if(progress > (stepIndex+1)*20 && stepIndex < steps.length-1){
-stepIndex++;
-statusText.textContent = steps[stepIndex];
-}
-
-progressBar.style.width = progress + "%";
-percentText.textContent = progress + "%";
-
-setTimeout(updateLoader,150);
-}
-
-setTimeout(updateLoader,800);
-
-/* ================= PWA SYSTEM ================= */
-
-let deferredPrompt;
-const installBtn = document.getElementById("installBtn");
-const installContainer = document.getElementById("installContainer");
-
-/* Service Worker */
-if ('serviceWorker' in navigator) {
-window.addEventListener('load', () => {
-navigator.serviceWorker.register('service-worker.js')
-.then(reg => {
-
-reg.onupdatefound = () => {
-const newWorker = reg.installing;
-newWorker.onstatechange = () => {
-if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
-alert("New version available. Refreshing...");
-window.location.reload();
-}
-};
-};
-
-});
-});
-}
-
-/* Install Prompt */
-window.addEventListener('beforeinstallprompt', (e) => {
-e.preventDefault();
-deferredPrompt = e;
-installContainer.style.display = "block";
-});
-
-installBtn.addEventListener("click", async () => {
-if (!deferredPrompt) return;
-
-deferredPrompt.prompt();
-const choice = await deferredPrompt.userChoice;
-
-if (choice.outcome === 'accepted') {
-installContainer.style.display = "none";
-}
-
-deferredPrompt = null;
-});
-
-/* Offline / Online Detection */
-window.addEventListener("offline", () => {
-statusText.textContent = "Offline Mode Enabled";
-});
-
-window.addEventListener("online", () => {
-statusText.textContent = "Connected Successfully";
-});
-
-</script>
-<script>
-const APP_VERSION = "1.0.0";
-const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbygP7_pwPOcEqCwDylCOfkT_4syeFVq2mH9kiWe57YnIKATiMVp10wvlak8O0AXSyik2A/exec";
-
-function getDeviceId() {
-  let id = localStorage.getItem("device_id");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("device_id", id);
+  /* Theme (same key as the Dashboard) */
+  function applyTheme(dark){
+    document.body.classList.toggle("dark", dark);
+    $("themeBtn").innerHTML = '<i class="fa-solid ' + (dark ? "fa-sun" : "fa-moon") + '"></i>';
   }
-  return id;
-}
-
-function sendEvent(eventType) {
-  fetch(WEBHOOK_URL, {
-    method: "POST",
-    body: JSON.stringify({
-      eventType: eventType,
-      deviceId: getDeviceId(),
-      userAgent: navigator.userAgent,
-      platform: navigator.platform,
-      referrer: document.referrer,
-      appVersion: APP_VERSION,
-      mode: window.matchMedia('(display-mode: standalone)').matches 
-            ? "standalone" 
-            : "browser"
-    })
+  applyTheme(store.get("theme") === "dark");
+  $("themeBtn").addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark");
+    store.set("theme", dark ? "dark" : "light");
+    applyTheme(dark);
   });
-}
 
-// Track first visit
-sendEvent("visit");
+  /* Greet returning users */
+  try{
+    const user = JSON.parse(store.get("currentUser"));
+    if(user && user.name){
+      $("welcome").textContent = "Welcome back, " + user.name.split(" ")[0] + ".";
+      $("welcome").style.display = "block";
+    }
+  }catch(e){}
 
-// Track standalone open
-if (window.matchMedia('(display-mode: standalone)').matches) {
-  sendEvent("standalone_open");
-}
-</script>
-<script>
+  /* Install prompt */
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    $("installBtn").style.display = "inline-flex";
+  });
+  $("installBtn").addEventListener("click", async () => {
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    $("installBtn").style.display = "none";
+  });
 
-document.addEventListener("DOMContentLoaded", function(){
+  /* Online / offline notice */
+  let timer;
+  function notify(text, keep){
+    const el = $("netStatus");
+    clearTimeout(timer);
+    el.textContent = text;
+    el.style.display = "block";
+    if(!keep) timer = setTimeout(() => el.style.display = "none", 3000);
+  }
+  window.addEventListener("offline", () => notify("You are offline", true));
+  window.addEventListener("online", () => notify("Back online"));
 
-const panel = document.getElementById("securityPanel");
+  /* Service worker */
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js").then(reg => {
+        reg.onupdatefound = () => {
+          const worker = reg.installing;
+          worker.onstatechange = () => {
+            if(worker.state === "installed" && navigator.serviceWorker.controller){
+              notify("A new version is ready. Refresh to update.", true);
+            }
+          };
+        };
+      }).catch(() => {});
+    });
+  }
 
-/* Pattern Lock */
-var lock = new PatternLock('#patternLock',{
-    matrix:[3,3],
-    margin:20,
-    radius:25
-});
+  /* Visit analytics (carried over from your previous index.html) */
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbygP7_pwPOcEqCwDylCOfkT_4syeFVq2mH9kiWe57YnIKATiMVp10wvlak8O0AXSyik2A/exec";
+  const standalone = window.matchMedia("(display-mode: standalone)").matches;
 
-lock.on('draw', function(pattern){
+  function deviceId(){
+    let id = store.get("device_id");
+    if(!id){
+      id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2);
+      store.set("device_id", id);
+    }
+    return id;
+  }
 
-if(pattern === "1729"){
+  function sendEvent(eventType){
+    fetch(WEBHOOK_URL, {
+      method:"POST",
+      mode:"no-cors",
+      body:JSON.stringify({
+        eventType,
+        deviceId:deviceId(),
+        userAgent:navigator.userAgent,
+        platform:navigator.platform,
+        referrer:document.referrer,
+        appVersion:"1.1.0",
+        mode:standalone ? "standalone" : "browser"
+      })
+    }).catch(() => {});
+  }
 
-panel.style.display="none";
-
-}else{
-
-alert("Wrong Pattern");
-lock.reset();
-
-}
-
-});
-
-/* DevTools Detection */
-
-function detectDevTools(){
-
-let widthDiff = window.outerWidth - window.innerWidth;
-let heightDiff = window.outerHeight - window.innerHeight;
-
-if(widthDiff > 160 || heightDiff > 160){
-
-panel.style.display="flex";
-
-}
-
-}
-
-setInterval(detectDevTools,1000);
-
-});
-
+  sendEvent("visit");
+  if(standalone) sendEvent("standalone_open");
+})();
 </script>
 </body>
 </html>
