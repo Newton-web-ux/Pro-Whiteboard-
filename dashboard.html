@@ -1505,7 +1505,7 @@ body.dark .tpl-preview { background: #1a2035; }
 
   <!-- Header: Logo + Search -->
   <div class="sidebar-header">
-    <a class="sidebar-logo" href="#">
+    <a class="sidebar-logo" href="index.html" title="Home">
       <div class="sidebar-logo-icon"><i class="fa fa-pen-nib"></i></div>
       <span class="sidebar-logo-text">Pro Whiteboard</span>
       <span class="sidebar-logo-badge">PRO</span>
@@ -2869,7 +2869,7 @@ function closePaymentModal(){
 </script>
 <script>
 if (location.pathname.endsWith(".html")) {
-  const cleanURL = location.pathname.replace(".html", "");
+  const cleanURL = location.pathname.replace(".html", "") + location.search + location.hash;
   window.history.replaceState({}, "", cleanURL);
 }
 </script>
